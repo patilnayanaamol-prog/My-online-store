@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Online Saree Store</title>
+    <style>
+        /* अपनी सारी CSS यहाँ पेस्ट करें */
+        body { font-family: sans-serif; }
+        .product { border: 1px solid #ccc; padding: 15px; margin: 10px; }
+        .price { font-weight: bold; color: #191970; }
+        /* बाकी सभी स्टाइल यहाँ... */
+    </style>
+</head>
+<body>
+    <header>
+        </header>
+
+    <main id="main-content">
+        <section id="fashion">
+            <h2>Designer Saree Collection</h2>
+            <div class="products" id="fashion-products">
+                </div>
+        </section>
+        </main>
+
+    <script>
+        // **Frontend Data Array (Render सर्वर से अलग रहने के कारण यहाँ हार्डकोड किया गया)**
+        // जब तक आप React जैसे Framework का उपयोग नहीं करते, Frontend को डेटा की आवश्यकता होगी
+        const allProducts = [
+            { 
+                id: '1', 
+                name: "Designer Saree", 
+                description: "Beautiful traditional saree for any occasion.",
+                price: 1299, // कीमत को संख्या (Number) के रूप में रखें
+                image: "https://images.unsplash.com/photo-1521335629791-ce4aec67dd47",
+                category: "fashion"
+            },
+            { 
+                id: '2', 
+                name: "Men’s Casual Shirt", 
+                description: "Comfortable cotton shirt for daily use.",
+                price: 799, 
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab",
+                category: "fashion"
+            },
+            // अपने सभी Products को यहाँ जोड़ें।
+        ];
+
+        // बाकी सभी JavaScript फ़ंक्शंस (displayProducts, quickView, cart logic) यहाँ पेस्ट करें।
+        // displayProducts फ़ंक्शन में allProducts का उपयोग होगा।
+        
+        function displayProducts() {
+            let fashionHTML = '';
+            // ... (बाकी कैटेगरी स्ट्रिंग्स) ...
+
+            allProducts.forEach(product => {
+                const productCard = `
+                    <div class="product">
+                        <img src="${product.image}" alt="${product.name} Image">
+                        <div>
+                            <h3>${product.name}</h3>
+                            <p>${product.description}</p>
+                            <p class="price">₹${product.price.toLocaleString()}</p>
+                        </div>
+                        <div>
+                            <button class="quick-view-btn" data-id="${product.id}">👁️ Quick View</button> 
+                            <a href="product-details.html?id=${product.id}" class="buy-btn">View Details</a>
+                        </div>
+                    </div>
+                `;
+
+                if (product.category === 'fashion') {
+                    fashionHTML += productCard;
+                }
+                // ... (बाकी कैटेगरी लॉजिक) ...
+            });
+
+            document.querySelector('#fashion-products').innerHTML = fashionHTML;
+            // ... (बाकी कंटेनरों को अपडेट करें) ...
+        }
+
+        window.onload = displayProducts; 
+        
+    </script>
+</body>
+</html>
